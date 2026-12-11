@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0d1018">
+    <title>Sangeetha Driving School | Tambaram, Chennai</title>
+    <meta name="description"
+        content="Sangeetha Driving School, Tambaram. Since 1977. 2500+ students trained, 4.7 rating.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=DM+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <script>document.documentElement.classList.add('js')</script>
+    <style>
+        /* =========================================================
+           1. TOKENS  (change sizes / colours here)
+           ========================================================= */
+        :root {
+            --bg: #0d1018;
+            --bg2: #141a26;
+            --red: #b5251d;
+            --red2: #cf3b31;
+            --tx: #e9ebf0;
+            --mu: #9aa3b2;
+            --ln: rgba(255, 255, 255, .1);
+            --gl: rgba(255, 255, 255, .05);
+
+            /* page side gutter: 5.5vw on phones, centres a 1150px column on big screens */
+            --gut: max(5.5vw, calc((100vw - 1150px) / 2));
+            --sec-y: clamp(56px, 9vw, 96px);
+
+            /* CTA button size (desktop) */
+            --btn-h: 50px;
+            --btn-py: 14px;
+            --btn-px: 30px;
+            --btn-fs: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            :root {
+                /* CTA button size (mobile) */
+                --btn-h: 48px;
+                --btn-py: 12px;
+                --btn-px: 22px;
+                --btn-fs: .95rem;
+            }
+        }
+
+        /* =========================================================
+           2. BASE
+           ========================================================= */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        body {
+            font-family: 'DM Sans', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--tx);
+            line-height: 1.65;
+            overflow-x: hidden
+        }
+
+        h1,
+        h2,
+        h3,
+        .logo {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-style: italic;
+            font-weight: 800;
+            letter-spacing: .01em;
+            line-height: 1.05
+        }
+
+        h2 {
+            font-size: clamp(2rem, 6vw, 3.6rem);
+            margin-bottom: 14px
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        img {
+            display: block;
+            max-width: 100%
+        }
+
+        ul {
+            list-style: none
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--red2);
+            outline-offset: 3px
+        }
+
+        .sub {
+            color: var(--mu);
+            max-width: 560px;
+            margin-bottom: clamp(28px, 5vw, 44px)
+        }
+
+        .glass {
+            background: var(--gl);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--ln);
+            border-radius: 18px
+        }
+
+        /* =========================================================
+           3. BUTTONS / CTA
+           ========================================================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: var(--btn-h);
+            padding: var(--btn-py) var(--btn-px);
+            border-radius: 12px;
+            border: 1px solid transparent;
+            font-family: 'DM Sans', sans-serif;
+            font-size: var(--btn-fs);
+            font-weight: 700;
+            line-height: 1.2;
+            text-align: center;
+            color: #fff;
+            cursor: pointer;
+            transition: background .25s, color .25s
+        }
+
+        .btn.red {
+            background: var(--red)
+        }
+
+        .btn.red:hover {
+            background: var(--red2)
+        }
+
+        .btn.out {
+            border-color: rgba(255, 255, 255, .3)
+        }
+
+        .btn.out:hover {
+            background: #fff;
+            color: #000
+        }
+
+        .btn.mt {
+            margin-top: 20px
+        }
+
+        .btn:disabled {
+            opacity: .6;
+            cursor: not-allowed
+        }
+
+        .ctas {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap
+        }
+
+        /* =========================================================
+           4. SECTION BACKGROUND IMAGE SYSTEM
+           Set the variables in section 14 below. Nothing else to touch.
+           --img      desktop image        --img-m    mobile image (optional)
+           --img-op   image strength 0-1   --img-pos  focal point (e.g. 70% center)
+           ========================================================= */
+        section,
+        .hero {
+            position: relative;
+            isolation: isolate
+        }
+
+        section {
+            padding: var(--sec-y) var(--gut);
+            background: var(--sb, var(--bg))
+        }
+
+        .alt {
+            --sb: var(--bg2)
+        }
+
+        section::before,
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: var(--img, none);
+            background-size: cover;
+            background-position: var(--img-pos, center);
+            background-repeat: no-repeat;
+            opacity: var(--img-op, .3)
+        }
+
+        /* soft fade into neighbouring sections */
+        section::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: linear-gradient(var(--sb, var(--bg)), transparent 18%, transparent 82%, var(--sb, var(--bg)))
+        }
+
+        section>* {
+            position: relative;
+            z-index: 1
+        }
+
+        @media (max-width: 700px) {
+
+            section::before,
+            .hero::before {
+                background-image: var(--img-m, var(--img, none))
+            }
+        }
+
+        /* =========================================================
+           5. LOADER + SCROLL WHEEL
+           ========================================================= */
+        #loader {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            display: grid;
+            place-items: center;
+            background: #000;
+            transition: opacity .5s, visibility .5s
+        }
+
+        #loader.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none
+        }
+
+        .spin {
+            animation: spin 1s linear infinite
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        #prog {
+            position: fixed;
+            left: calc(14px + env(safe-area-inset-left));
+            bottom: calc(16px + env(safe-area-inset-bottom));
+            z-index: 60;
+            width: 46px;
+            height: 46px;
+            opacity: .9;
+            pointer-events: none
+        }
+
+        /* =========================================================
+           6. TOP BAR + NAV
+           ========================================================= */
+        .top {
+            position: relative;
+            z-index: 51;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px var(--gut);
+            background: #000;
+            color: var(--mu);
+            font-size: .82rem
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px var(--gut);
+            padding-top: calc(12px + env(safe-area-inset-top));
+            background: rgba(13, 16, 24, .85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--ln)
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem
+        }
+
+        .logo svg {
+            width: 32px;
+            height: 32px;
+            flex: none
+        }
+
+        .logo small {
+            display: block;
+            margin-top: 2px;
+            font: 500 .7rem 'DM Sans', sans-serif;
+            font-style: normal;
+            letter-spacing: .14em;
+            color: var(--mu)
+        }
+
+        nav ul {
+            display: flex;
+            gap: 28px;
+            font-size: .95rem;
+            color: var(--mu)
+        }
+
+        nav ul a {
+            display: block;
+            padding: 6px 0
+        }
+
+        nav ul a:hover {
+            color: #fff
+        }
+
+        .burger {
+            display: none;
+            width: 46px;
+            height: 46px;
+            background: none;
+            border: 0;
+            color: #fff;
+            font-size: 1.7rem;
+            cursor: pointer
+        }
+
+        /* =========================================================
+           7. HERO
+           ========================================================= */
+        .hero {
+            display: flex;
+            align-items: center;
+            min-height: 440px;
+            padding: 48px var(--gut) 100px;
+            background: linear-gradient(180deg, #000 0%, #12070a 50%, #4a0f0e 100%);
+            overflow: hidden
+        }
+
+        .hero .txt {
+            position: relative;
+            z-index: 2;
+            max-width: 620px
+        }
+
+        .hero h1 {
+            font-size: clamp(2.3rem, 7vw, 5rem);
+            text-transform: uppercase
+        }
+
+        .hero h1 em {
+            display: block;
+            color: var(--red2);
+            font-style: inherit
+        }
+
+        .hero p {
+            max-width: 460px;
+            margin: 16px 0 24px;
+            color: #c9ced8;
+            font-size: clamp(.98rem, 2.4vw, 1.05rem)
+        }
+
+        .gwrap {
+            position: absolute;
+            right: -12%;
+            top: 50%;
+            z-index: 1;
+            width: min(600px, 58vw);
+            aspect-ratio: 1;
+            margin-top: calc(min(600px, 58vw) / -2 + 20px);
+            perspective: 1000px;
+            pointer-events: none
+        }
+
+        .gauge {
+            width: 100%;
+            height: 100%;
+            transform: rotateY(-32deg) rotateX(10deg) rotateZ(6deg);
+            transform-origin: left center
+        }
+
+        #sweep {
+            transform-origin: 400px 760px;
+            transform: rotate(-80deg);
+            transition: transform 2.4s cubic-bezier(.2, .9, .2, 1)
+        }
+
+        .road {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 3;
+            height: 64px;
+            background: #08090d;
+            border-top: 2px solid var(--red);
+            overflow: hidden
+        }
+
+        .road::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: repeating-linear-gradient(90deg, #555 0 36px, transparent 36px 72px);
+            animation: dash .8s linear infinite
+        }
+
+        @keyframes dash {
+            to {
+                background-position: -72px 0
+            }
+        }
+
+        .rcar {
+            position: absolute;
+            left: 0;
+            bottom: 5px;
+            width: 190px;
+            animation: drive 10s linear infinite;
+            will-change: transform
+        }
+
+        .rcar svg,
+        .rcar img {
+            width: 100%;
+            height: auto
+        }
+
+        .rcar img {
+            display: none
+        }
+
+        @keyframes drive {
+            from {
+                transform: translateX(-210px)
+            }
+
+            to {
+                transform: translateX(100vw)
+            }
+        }
+
+        .rcar .w {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: spin .5s linear infinite
+        }
+
+        /* =========================================================
+           8. STATS STRIP
+           ========================================================= */
+        .strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            background: var(--bg2);
+            border-block: 1px solid var(--ln)
+        }
+
+        .strip>div {
+            padding: 28px 20px;
+            text-align: center;
+            border-right: 1px solid var(--ln)
+        }
+
+        .strip b {
+            display: block;
+            font: italic 800 clamp(2.4rem, 8vw, 3rem) 'Barlow Condensed', sans-serif;
+            line-height: 1;
+            color: #fff
+        }
+
+        .strip span {
+            color: var(--mu);
+            font-size: .9rem
+        }
+
+        /* =========================================================
+           9. ABOUT
+           ========================================================= */
+        .about {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: clamp(28px, 5vw, 50px);
+            align-items: center
+        }
+
+        .about p {
+            margin-bottom: 16px;
+            color: var(--mu)
+        }
+
+        .about .btn {
+            margin-top: 10px
+        }
+
+        .feat {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px
+        }
+
+        .feat .glass {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 22px 18px;
+            transition: border-color .3s, transform .3s
+        }
+
+        .feat span {
+            font-size: 1.5rem
+        }
+
+        /* =========================================================
+           10. CARDS (courses, fleet, trust)
+           ========================================================= */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+            gap: 20px
+        }
+
+        .card {
+            padding: clamp(22px, 4vw, 28px);
+            transition: border-color .3s, transform .3s
+        }
+
+        .card h3 {
+            margin: 10px 0 6px;
+            font-size: 1.7rem
+        }
+
+        .card p,
+        .card li {
+            color: var(--mu);
+            font-size: .95rem
+        }
+
+        .card ul {
+            margin-top: 10px
+        }
+
+        .ic {
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: rgba(181, 37, 29, .18);
+            font-size: 1.3rem
+        }
+
+        .photo {
+            position: relative;
+            display: grid;
+            place-items: center;
+            aspect-ratio: 4 / 3;
+            margin-bottom: 16px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: repeating-linear-gradient(135deg, #1b2230 0 14px, #171d2a 14px 28px);
+            text-align: center;
+            color: var(--mu);
+            font-size: .85rem
+        }
+
+        .photo span {
+            padding: 10px
+        }
+
+        .photo img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .stars {
+            color: #e0a526;
+            letter-spacing: 2px
+        }
+
+        /* =========================================================
+           11. STEPS
+           ========================================================= */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+            gap: 20px;
+            counter-reset: s
+        }
+
+        .step {
+            position: relative;
+            padding: clamp(22px, 4vw, 28px);
+            counter-increment: s
+        }
+
+        .step::before {
+            content: "0" counter(s);
+            font: italic 800 3.6rem 'Barlow Condensed', sans-serif;
+            color: var(--red)
+        }
+
+        .step h3 {
+            font-size: 1.6rem
+        }
+
+        .step p {
+            color: var(--mu)
+        }
+
+        /* =========================================================
+           12. REVIEWS
+           ========================================================= */
+        .slider {
+            display: flex;
+            gap: 20px;
+            padding-bottom: 10px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            cursor: grab
+        }
+
+        .slider::-webkit-scrollbar {
+            display: none
+        }
+
+        .slider.drag {
+            cursor: grabbing
+        }
+
+        .rev {
+            flex: none;
+            width: min(340px, 82vw);
+            padding: clamp(22px, 4vw, 28px)
+        }
+
+        .rev p {
+            margin: 12px 0;
+            color: #d5d9e2
+        }
+
+        .nav2 {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 18px
+        }
+
+        .rtrack {
+            position: relative;
+            flex: 1;
+            height: 6px;
+            border-radius: 6px;
+            background: #222a3a
+        }
+
+        .rfill {
+            width: 0;
+            height: 100%;
+            border-radius: 6px;
+            background: var(--red)
+        }
+
+        .rwheel {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 38px;
+            height: 38px;
+            margin-top: -19px
+        }
+
+        .nav2 button {
+            flex: none;
+            width: 46px;
+            height: 46px;
+            border: 1px solid var(--ln);
+            border-radius: 12px;
+            background: var(--gl);
+            color: #fff;
+            font-size: 1.3rem;
+            cursor: pointer
+        }
+
+        /* =========================================================
+           13. CONTACT + FOOTER + FLOATING BUTTONS
+           ========================================================= */
+        .contact {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: clamp(28px, 5vw, 40px)
+        }
+
+        .addr {
+            margin-bottom: 20px
+        }
+
+        form {
+            display: grid;
+            gap: 14px;
+            padding: clamp(20px, 4vw, 28px)
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--ln);
+            border-radius: 12px;
+            background: rgba(0, 0, 0, .35);
+            color: #fff;
+            font: inherit;
+            font-size: 1rem
+                /* keep 16px+ so iPhones do not zoom */
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 2px solid var(--red2)
+        }
+
+        option {
+            color: #000
+        }
+
+        textarea {
+            resize: vertical
+        }
+
+        #msg {
+            min-height: 24px;
+            font-weight: 700
+        }
+
+        .map {
+            display: block;
+            width: 100%;
+            height: 260px;
+            margin-top: 20px;
+            border: 0;
+            border-radius: 14px;
+            background: #1b2230
+        }
+
+        .contact .btn.out.mt {
+            margin-top: 14px
+        }
+
+        footer {
+            padding: 30px var(--gut) calc(100px + env(safe-area-inset-bottom));
+            text-align: center;
+            border-top: 1px solid var(--ln);
+            color: var(--mu);
+            font-size: .9rem
+        }
+
+        .fab {
+            position: fixed;
+            right: calc(14px + env(safe-area-inset-right));
+            bottom: calc(14px + env(safe-area-inset-bottom));
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .fab a {
+            display: grid;
+            place-items: center;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            font-size: 1.4rem
+        }
+
+        .fab .wa {
+            background: #1f9d55
+        }
+
+        .fab .call {
+            background: var(--red)
+        }
+
+        /* scroll reveal (only hidden when JS is running) */
+        .js .rv {
+            opacity: 0;
+            translate: 0 30px
+        }
+
+        .js .rv.on {
+            opacity: 1;
+            translate: none
+        }
+
+        .rv {
+            transition: opacity .8s ease, translate .8s ease, transform .3s ease, border-color .3s, box-shadow .3s
+        }
+
+        /* hover effects only on devices that really hover */
+        @media (hover: hover) {
+            .card:hover {
+                transform: translateY(-6px);
+                border-color: rgba(207, 59, 49, .6)
+            }
+
+            .feat .glass:hover {
+                transform: translateY(-4px);
+                border-color: rgba(207, 59, 49, .6)
+            }
+        }
+
+        /* =========================================================
+           14. SECTION BACKGROUND IMAGES  <-- EDIT HERE
+           Uncomment a block and put your file in images/bg/.
+           Tip: WebP, under 150 KB, ~1600px wide (desktop), ~800px wide (mobile).
+           Keep this CSS in the same file so the paths resolve.
+           ========================================================= */
+        
+        .hero   { --img: url("images/bg/hero.webp");    --img-m: url("images/bg/hero-m.webp");    --img-op: .35; --img-pos: center }
+        #about  { --img: url("images/cars/car-4.jpg");   --img-m: url("images/cars/car-4.jpg");   --img-op: .30; --img-pos: center }
+        /* #courses{ --img: url("images/cars/seatbelt.jpg"); --img-m: url("images/cars/seatbelt.jpg"); --img-op: .30; --img-pos: center } */
+        #fleet  { --img: url("images/cars/seatbelt.jpg");   --img-m: url("images/cars/seatbelt.jpg");   --img-op: .30; --img-pos: center }
+        #steps  { --img: url("images/cars/gear1.jpg");   --img-m: url("images/cars/gear1.jpg");   --img-op: .20; --img-pos: center }
+        #reviews{ --img: url("images/cars/speed-meter.jpg"); --img-m: url("images/cars/speed-meter.jpg"); --img-op: .30; --img-pos: center }
+        #rto    { --img: url("images/bg/rto.webp");     --img-m: url("images/bg/rto-m.webp");     --img-op: .30; --img-pos: center }
+        #contact{ --img: url("images/bg/contact.webp"); --img-m: url("images/bg/contact-m.webp"); --img-op: .30; --img-pos: center }
+       
+
+        /* =========================================================
+           15. RESPONSIVE
+           ========================================================= */
+        @media (max-width: 1024px) {
+            .gwrap {
+                right: -18%;
+                opacity: .8
+            }
+        }
+
+        @media (max-width: 900px) {
+            .top {
+                justify-content: center;
+                text-align: center
+            }
+
+            nav ul {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                display: none;
+                flex-direction: column;
+                gap: 0;
+                padding: 8px var(--gut) 16px;
+                background: var(--bg);
+                border-bottom: 1px solid var(--ln)
+            }
+
+            nav ul.open {
+                display: flex
+            }
+
+            nav ul a {
+                padding: 14px 0;
+                border-bottom: 1px solid var(--ln)
+            }
+
+            .burger {
+                display: block
+            }
+
+            .hero {
+                min-height: 0;
+                padding-top: 40px
+            }
+
+            .gwrap {
+                width: 130vw;
+                right: -60%;
+                opacity: .4
+            }
+
+            .about,
+            .contact {
+                grid-template-columns: 1fr
+            }
+
+            .map {
+                height: 230px
+            }
+        }
+
+        @media (max-width: 600px) {
+            #prog {
+                width: 38px;
+                height: 38px
+            }
+
+            .fab a {
+                width: 48px;
+                height: 48px
+            }
+
+            .logo {
+                font-size: 1.3rem
+            }
+
+            .logo small {
+                letter-spacing: .08em
+            }
+
+            .rcar {
+                width: 130px
+            }
+
+            .hero {
+                padding-bottom: 96px
+            }
+
+            /* CTAs: buttons sit side by side where they fit, otherwise full width */
+            .ctas .btn {
+                flex: 1 1 100%
+            }
+
+            .card .btn,
+            .about .btn,
+            form .btn {
+                width: 100%
+            }
+
+            .strip {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .strip>div {
+                padding: 22px 12px;
+                border-bottom: 1px solid var(--ln)
+            }
+
+            .strip>div:nth-child(2n) {
+                border-right: 0
+            }
+
+            .feat {
+                gap: 10px
+            }
+
+            .feat .glass {
+                padding: 18px 14px
+            }
+
+            .map {
+                height: 210px
+            }
+        }
+
+        @media (max-width: 360px) {
+            .feat {
+                grid-template-columns: 1fr
+            }
+
+            .logo small {
+                display: none
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+
+            .js .rv {
+                opacity: 1;
+                translate: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- shared SVG symbols -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <symbol id="wheel" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="46" fill="#111" stroke="#b5251d" stroke-width="6" />
+                <circle cx="50" cy="50" r="30" fill="none" stroke="#bbb" stroke-width="4" />
+                <path d="M50 20V80M20 50H80M29 29L71 71M71 29L29 71" stroke="#ccc" stroke-width="5" />
+                <circle cx="50" cy="50" r="9" fill="#b5251d" />
+            </symbol>
+            <symbol id="car" viewBox="0 0 320 92">
+                <defs>
+                    <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#dc4036" />
+                        <stop offset=".55" stop-color="#a81d15" />
+                        <stop offset="1" stop-color="#5e0d09" />
+                    </linearGradient>
+                    <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#2c3e50" />
+                        <stop offset=".5" stop-color="#0f1620" />
+                        <stop offset="1" stop-color="#34495e" />
+                    </linearGradient>
+                </defs>
+                <ellipse cx="160" cy="89" rx="150" ry="3.5" fill="#000" opacity=".55" />
+                <path d="M8 47l32-5v4l-30 6z" fill="#101114" />
+                <path
+                    d="M12 72C8 62 12 52 24 48L72 41C92 25 114 18 142 18l30 1c19 3 34 14 48 23l70 7c14 3 22 10 20 21l-4 3H12z"
+                    fill="url(#bd)" />
+                <path d="M84 41C100 29 116 23 140 23h28c14 2 24 10 36 19z" fill="url(#gl)" />
+                <path d="M100 40c10-8 22-13 36-15" stroke="#fff" stroke-opacity=".25" stroke-width="2" fill="none" />
+                <path d="M130 24v18M131 43v27" stroke="#000" stroke-opacity=".35" stroke-width="1.5" />
+                <rect x="140" y="47" width="14" height="3" rx="1.5" fill="#222" />
+                <path d="M26 54L294 56" stroke="#fff" stroke-opacity=".22" stroke-width="1.5" />
+                <rect x="58" y="67" width="206" height="5" rx="2" fill="#0c0d10" />
+                <path d="M290 51l17 4-3 5-18-4z" fill="#f4f4ee" />
+                <path d="M12 52h9v6h-9z" fill="#c8241b" />
+                <circle cx="70" cy="72" r="20" fill="#06070a" />
+                <circle cx="252" cy="72" r="20" fill="#06070a" />
+                <g class="w">
+                    <circle cx="70" cy="72" r="16" fill="#0b0b0d" />
+                    <circle cx="70" cy="72" r="11" fill="#c4c9d1" stroke="#7b808a" stroke-width="1.5" />
+                    <path d="M70 62v20M60 72h20M63 65l14 14M77 65L63 79" stroke="#444" stroke-width="2" />
+                    <circle cx="70" cy="72" r="3" fill="#333" />
+                </g>
+                <g class="w">
+                    <circle cx="252" cy="72" r="16" fill="#0b0b0d" />
+                    <circle cx="252" cy="72" r="11" fill="#c4c9d1" stroke="#7b808a" stroke-width="1.5" />
+                    <path d="M252 62v20M242 72h20M245 65l14 14M259 65L245 79" stroke="#444" stroke-width="2" />
+                    <circle cx="252" cy="72" r="3" fill="#333" />
+                </g>
+            </symbol>
+        </defs>
+    </svg>
+
+    <div id="loader" aria-hidden="true"><svg class="spin" width="84" height="84">
+            <use href="#wheel" width="84" height="84" />
+        </svg></div>
+    <svg id="prog" viewBox="0 0 100 100" aria-hidden="true">
+        <g id="pw" style="transform-origin:50px 50px">
+            <use href="#wheel" width="100" height="100" />
+        </g>
+    </svg>
+
+    <!-- <div class="top"><span>📍 Old GST Road, Ganapathypuram, Irumbuliyur, Tambaram – 600059</span><span>🕘 Mon – Sat · Closed Sunday</span></div> -->
+
+    <nav aria-label="Main">
+        <a href="#home" class="logo" aria-label="Sangeetha Driving School, home">
+            <svg aria-hidden="true">
+                <use href="#wheel" width="32" height="32" />
+            </svg>
+            <span>SANGEETHA<small>DRIVING SCHOOL · SINCE 1977</small></span>
+        </a>
+        <ul id="menu">
+            <li><a href="#about">About</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#fleet">Our Cars</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#rto">RTO Support</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"
+            aria-controls="menu">☰</button>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="txt">
+            <h1>Press the pedal.<em>Own the road.</em></h1>
+            <p>Sangeetha Driving School has taught Tambaram to drive since 1977. Calm trainers, dual-control cars, and
+                help with your RTO licence.</p>
+            <div class="ctas">
+                <a href="#contact" class="btn red">Enquire now</a>
+                <a href="#about" class="btn out">About our school</a>
+            </div>
+        </div>
+        <div class="gwrap" aria-hidden="true">
+            <svg class="gauge" viewBox="0 0 800 800">
+                <defs>
+                    <radialGradient id="face" cx="50%" cy="95%" r="80%">
+                        <stop offset="0" stop-color="#1a1d26" />
+                        <stop offset="1" stop-color="#000" />
+                    </radialGradient>
+                    <linearGradient id="trail" x1="0" x2="1">
+                        <stop offset="0" stop-color="#b5251d" stop-opacity="0" />
+                        <stop offset="1" stop-color="#b5251d" stop-opacity=".55" />
+                    </linearGradient>
+                    <linearGradient id="rim" x1="0" x2="1">
+                        <stop offset="0" stop-color="#e3e6ea" />
+                        <stop offset=".5" stop-color="#666b75" />
+                        <stop offset="1" stop-color="#d0d3d8" />
+                    </linearGradient>
+                </defs>
+                <circle cx="400" cy="760" r="700" fill="url(#rim)" />
+                <circle cx="400" cy="760" r="684" fill="url(#face)" />
+                <g id="gt" fill="#fff" font-family="Barlow Condensed" font-style="italic" font-weight="800"
+                    text-anchor="middle"></g>
+                <g id="sweep">
+                    <path d="M400 760L400 90A670 670 0 0 0 -50 580Z" fill="url(#trail)" opacity=".9" />
+                    <polygon points="392,760 408,760 402,110 398,110" fill="#cf3b31" />
+                </g>
+                <circle cx="400" cy="760" r="30" fill="#222" stroke="#444" stroke-width="6" />
+            </svg>
+        </div>
+        <div class="road" aria-hidden="true">
+            <div class="rcar">
+                <svg viewBox="0 0 320 92">
+                    <use href="#car" />
+                </svg>
+                <img src="images/hero-car.png" alt="" width="320" height="92" decoding="async"
+                    onload="this.previousElementSibling.style.display='none';this.style.display='block'"
+                    onerror="this.remove()">
+            </div>
+        </div>
+    </header>
+
+    <div class="strip rv">
+        <div><b data-n="2500">2500</b><span>+ students learned</span></div>
+        <div><b data-n="4.7" data-d="1">4.7</b><span>★ positive reviews</span></div>
+        <div><b data-n="26">26</b><span>years · since 1977</span></div>
+        <div><b data-n="3">3</b><span>training cars</span></div>
+    </div>
+
+    <section id="about">
+        <div class="about">
+            <div class="rv">
+                <h2>About our school</h2>
+                <p>For over 25 years, Sangeetha Driving School has helped students, working professionals, homemakers
+                    and seniors turn fear into confident driving. Our patient trainers, well-kept dual-control cars and
+                    step-by-step lessons make learning stress-free.</p>
+                <p>More than 2500 learners from Tambaram and nearby areas trust us, and we are proud of every licence we
+                    help them earn.</p>
+                <a href="#contact" class="btn red">Enquire now</a>
+            </div>
+            <div class="feat rv">
+                <div class="glass"><span>👨‍🏫</span><b>Certified trainers</b></div>
+                <div class="glass"><span>🛡️</span><b>Dual-control cars</b></div>
+                <div class="glass"><span>⏰</span><b>Flexible timings</b></div>
+                <div class="glass"><span>👩</span><b>Women-friendly</b></div>
+                <div class="glass"><span>📝</span><b>RTO test practice</b></div>
+                <div class="glass"><span>🚗</span><b>Pickup on request</b></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses" class="alt">
+        <h2 class="rv">Our courses</h2>
+        <p class="sub rv">Pick a course and tap Enquire now. We will share the fees on call.</p>
+        <div class="grid">
+            <div class="glass card rv">
+                <div class="ic">🚗</div>
+                <h3>Beginner car course</h3>
+                <p>For first-time drivers.</p>
+                <ul>
+                    <li>✓ 21 days, 30 min a day</li>
+                    <li>✓ Clutch, gears, traffic basics</li>
+                </ul>
+                <a href="#contact" class="btn red mt">Enquire now</a>
+            </div>
+            <div class="glass card rv">
+                <div class="ic">🏆</div>
+                <h3>Licence package</h3>
+                <p>Training plus full RTO help.</p>
+                <ul>
+                    <li>✓ L.L.R. and test guidance</li>
+                    <li>✓ Mock driving test</li>
+                </ul>
+                <a href="#contact" class="btn red mt">Enquire now</a>
+            </div>
+            <div class="glass card rv">
+                <div class="ic">🔄</div>
+                <h3>Refresher course</h3>
+                <p>Drive again with confidence.</p>
+                <ul>
+                    <li>✓ 10 days on city roads</li>
+                    <li>✓ Parking and highway tips</li>
+                </ul>
+                <a href="#contact" class="btn red mt">Enquire now</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="fleet">
+        <h2 class="rv">Our 3 training cars</h2>
+        <p class="sub rv">Well-kept, dual-control cars for safe practice.</p>
+        <div class="grid">
+            <div class="glass card rv">
+                <div class="photo"><span>Car 1 photo<br>images/cars/car-1.jpeg</span><img src="images/cars/car-1.jpeg"
+                        alt="Maruti Suzuki Swift training car" width="800" height="600" loading="lazy" decoding="async"
+                        onerror="this.remove()"></div>
+                <h3>Maruti Suzuki Swift</h3>
+                <p>Manual · Petrol</p>
+                <div class="stars">★★★★★ <small>4.8</small></div>
+            </div>
+            <div class="glass card rv">
+                <div class="photo"><span>Car 2 photo<br>images/cars/car-2.jpeg</span><img src="images/cars/car-2.jpeg"
+                        alt="Hyundai i10 Nios training car" width="800" height="600" loading="lazy" decoding="async"
+                        onerror="this.remove()"></div>
+                <h3>Hyundai i10 Nios</h3>
+                <p>Manual · Petrol</p>
+                <div class="stars">★★★★★ <small>4.7</small></div>
+            </div>
+            <div class="glass card rv">
+                <div class="photo"><span>Car 3 photo<br>images/cars/car-3.jpeg</span><img src="images/cars/car-3.jpeg"
+                        alt="Tata Tiago training car" width="800" height="600" loading="lazy" decoding="async"
+                        onerror="this.remove()"></div>
+                <h3>Tata Tiago</h3>
+                <p>Manual · Petrol</p>
+                <div class="stars">★★★★☆ <small>4.6</small></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="steps" class="alt">
+        <h2 class="rv">Three steps to your licence</h2>
+        <p class="sub rv">Simple from the first call to the road test.</p>
+        <div class="steps">
+            <div class="glass step rv">
+                <h3>Call or enquire</h3>
+                <p>Tell us what you want to learn.</p>
+            </div>
+            <div class="glass step rv">
+                <h3>Learn and practise</h3>
+                <p>Daily lessons at a pace that suits you.</p>
+            </div>
+            <div class="glass step rv">
+                <h3>Pass your RTO test</h3>
+                <p>We prepare you and guide the paperwork.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="rto" class="alt">
+        <h2 class="rv">Why you can trust us</h2>
+        <p class="sub rv">Learn the right way and get your licence without confusion.</p>
+        <div class="grid">
+            <div class="glass card rv">
+                <div class="ic">✅</div>
+                <h3>Legal licence</h3>
+                <p>Drive freely and avoid fines.</p>
+            </div>
+            <div class="glass card rv">
+                <div class="ic">📝</div>
+                <h3>Paperwork help</h3>
+                <p>L.L.R. forms, slot booking and documents.</p>
+            </div>
+            <div class="glass card rv">
+                <div class="ic">🧠</div>
+                <h3>Test preparation</h3>
+                <p>Road signs, rules and mock tests.</p>
+            </div>
+            <div class="glass card rv">
+                <div class="ic">🏛️</div>
+                <h3>Valid insurance</h3>
+                <p>A licence keeps your claims valid.</p>
+            </div>
+            <div class="glass card rv">
+                <div class="ic">🪪</div>
+                <h3>Trusted ID</h3>
+                <p>Accepted as identity and address proof.</p>
+            </div>
+            <div class="glass card rv">
+                <div class="ic">🌍</div>
+                <h3>Drive anywhere</h3>
+                <p>Valid across India.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews">
+        <h2 class="rv">What students say</h2>
+        <p class="sub rv">Rated 4.7 ★. Reviews keep rolling. Drag to move them.</p>
+        <div class="slider" id="slider" role="region" aria-label="Student reviews">
+            <div class="glass rev">
+                <div class="stars">★★★★★</div>
+                <p>Very patient trainer. I was scared of the clutch, now I drive daily.</p><b>Priya S.</b>
+            </div>
+            <div class="glass rev">
+                <div class="stars">★★★★★</div>
+                <p>Got my licence on the first attempt. The RTO guidance was excellent.</p><b>Karthik R.</b>
+            </div>
+            <div class="glass rev">
+                <div class="stars">★★★★★</div>
+                <p>Safe cars and friendly staff. I recommend it to every lady learner.</p><b>Meena L.</b>
+            </div>
+            <div class="glass rev">
+                <div class="stars">★★★★☆</div>
+                <p>Flexible timings fitted my office schedule perfectly.</p><b>Arun V.</b>
+            </div>
+            <div class="glass rev">
+                <div class="stars">★★★★★</div>
+                <p>The best school in Tambaram. They taught my whole family.</p><b>Lakshmi N.</b>
+            </div>
+        </div>
+        <div class="nav2">
+            <button id="prev" type="button" aria-label="Previous review">‹</button>
+            <div class="rtrack">
+                <div class="rfill" id="rf"></div>
+                <svg class="rwheel" id="rw" viewBox="0 0 100 100" aria-hidden="true">
+                    <use href="#wheel" width="100" height="100" />
+                </svg>
+            </div>
+            <button id="next" type="button" aria-label="Next review">›</button>
+        </div>
+    </section>
+
+    
+
+    <section id="contact">
+        <div class="contact">
+            <div class="rv">
+                <h2>Enquire now</h2>
+                <p class="sub">Leave your details and we will call you back. Open Monday to Saturday.</p>
+                <p class="addr">📍 Old GST Road, Ganapathypuram, Irumbuliyur, Tambaram, Chennai – 600059</p>
+                <div class="ctas">
+                    <!-- TODO: replace 919999999999 with the real number (3 places) -->
+                    <a class="btn red" href="tel:+919999999999">📞 Call now</a>
+                    <a class="btn out"
+                        href="https://wa.me/919999999999?text=Hi%20Sangeetha%20Driving%20School,%20I%20want%20to%20learn%20driving"
+                        target="_blank" rel="noopener">WhatsApp</a>
+                </div>
+                <iframe class="map" loading="lazy" title="Sangeetha Driving School location"
+                    referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+                    src="https://maps.google.com/maps?q=Old%20GST%20Road%2C%20Ganapathypuram%2C%20Irumbuliyur%2C%20Tambaram%2C%20Chennai%20600059&amp;z=15&amp;output=embed"></iframe>
+                <a class="btn out mt"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=Old+GST+Road+Ganapathypuram+Irumbuliyur+Tambaram+Chennai+600059"
+                    target="_blank" rel="noopener">Open in Google Maps</a>
+            </div>
+            <form class="glass rv" id="form">
+                <input name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required
+                    minlength="2">
+                <input name="phone" type="tel" inputmode="tel" placeholder="Mobile number" aria-label="Mobile number"
+                    autocomplete="tel" required pattern="[0-9+ ]{10,14}">
+                <input name="email" type="email" placeholder="Email (optional)" aria-label="Email (optional)"
+                    autocomplete="email">
+                <select name="course" aria-label="Course">
+                    <option>Beginner car course</option>
+                    <option>Licence package</option>
+                    <option>Refresher course</option>
+                </select>
+                <textarea name="message" rows="3" placeholder="Message or preferred time"
+                    aria-label="Message or preferred time"></textarea>
+                <button class="btn red" id="sbtn" type="submit">Send enquiry</button>
+                <div id="msg" role="status" aria-live="polite"></div>
+            </form>
+        </div>
+    </section>
+
+    <footer>© 1977 – <span id="yr"></span> Sangeetha Driving School · Tambaram, Chennai 600059 · Mon – Sat</footer>
+
+    <div class="fab">
+        <a class="wa" href="https://wa.me/919999999999" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+        <a class="call" href="tel:+919999999999" aria-label="Call">📞</a>
+    </div>
+
+    <script>
+            (() => {
+                'use strict';
+                const $ = s => document.querySelector(s);
+                const $$ = s => document.querySelectorAll(s);
+                const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+                /* ---------- gauge ticks and numbers (pivot 400,760) ---------- */
+                let g = '';
+                for (let i = 0; i <= 40; i++) {
+                    const a = (-80 + i * 4) * Math.PI / 180, big = i % 5 === 0;
+                    const r1 = big ? 560 : 600, r2 = 640, s = Math.sin(a), c = Math.cos(a);
+                    g += `<line x1="${400 + r1 * s}" y1="${760 - r1 * c}" x2="${400 + r2 * s}" y2="${760 - r2 * c}" stroke="#fff" stroke-width="${big ? 10 : 4}"/>`;
+                    if (big) {
+                        const r = 480, x = 400 + r * s, y = 760 - r * c;
+                        g += `<text x="${x}" y="${y + 20}" font-size="56" transform="rotate(${-80 + i * 4} ${x} ${y})">${i * 2}</text>`;
+                    }
+                }
+                $('#gt').innerHTML = g;
+
+                /* ---------- loader (safe fallback if "load" is slow) ---------- */
+                let started = false;
+                const start = () => {
+                    if (started) return;
+                    started = true;
+                    $('#loader').classList.add('hide');
+                    $('#sweep').style.transform = 'rotate(18deg)';
+                };
+                addEventListener('load', () => setTimeout(start, 600));
+                setTimeout(start, 4000);
+
+                /* ---------- mobile menu ---------- */
+                const burger = $('#burger'), menu = $('#menu');
+                const setMenu = open => {
+                    menu.classList.toggle('open', open);
+                    burger.setAttribute('aria-expanded', open);
+                    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+                    burger.textContent = open ? '✕' : '☰';
+                };
+                burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+                menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+                document.addEventListener('click', e => { if (!e.target.closest('nav')) setMenu(false); });
+                addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+                /* ---------- scroll wheel (one update per frame) ---------- */
+                const pw = $('#pw');
+                let ticking = false;
+                addEventListener('scroll', () => {
+                    if (ticking) return;
+                    ticking = true;
+                    requestAnimationFrame(() => { pw.style.transform = `rotate(${scrollY / 2}deg)`; ticking = false; });
+                }, { passive: true });
+
+                /* ---------- reveal on scroll + number counters ---------- */
+                const count = el => {
+                    const n = +el.dataset.n, d = +el.dataset.d || 0;
+                    if (reduce) { el.textContent = n.toFixed(d); return; }
+                    let v = 0;
+                    const t = setInterval(() => {
+                        v += n / 50;
+                        if (v >= n) { v = n; clearInterval(t); }
+                        el.textContent = v.toFixed(d);
+                    }, 30);
+                };
+                const io = new IntersectionObserver(entries => entries.forEach(e => {
+                    if (!e.isIntersecting) return;
+                    e.target.classList.add('on');
+                    e.target.querySelectorAll('[data-n]').forEach(count);
+                    io.unobserve(e.target);
+                }), { threshold: .15 });
+                $$('.rv').forEach(el => io.observe(el));
+
+                /* ---------- reviews slider (auto-scroll, drag, arrows) ---------- */
+                const sl = $('#slider'), rw = $('#rw'), rf = $('#rf'), tr = $('.rtrack');
+                [...sl.children].forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); sl.appendChild(k); });
+
+                let half = 1, rot = 0, last = 0, pos = 0, held = false, resume = 0, drag = false, sx = 0, sc = 0, inView = true;
+                const calc = () => { half = (sl.scrollWidth + 20) / 2; };
+                const paint = () => {
+                    const x = ((sl.scrollLeft % half) / half) * (tr.clientWidth - 38);
+                    rw.style.left = x + 'px';
+                    rf.style.width = (x + 19) + 'px';
+                    rw.style.transform = `rotate(${rot * 1.2}deg)`;
+                };
+                calc();
+                addEventListener('resize', calc);
+                addEventListener('load', calc);
+
+                sl.addEventListener('scroll', () => {
+                    let d = sl.scrollLeft - last;
+                    if (d < -half / 2) d += half;
+                    if (d > half / 2) d -= half;
+                    rot += d;
+                    last = sl.scrollLeft;
+                    if (sl.scrollLeft >= half) sl.scrollLeft -= half;
+                    paint();
+                }, { passive: true });
+
+                new IntersectionObserver(([e]) => { inView = e.isIntersecting; }).observe(sl);
+
+                let t0 = performance.now();
+                const loop = t => {
+                    const dt = Math.min(t - t0, 50);
+                    t0 = t;
+                    if (inView && !reduce) {
+                        if (held || t < resume) pos = sl.scrollLeft;
+                        else { pos += dt * 0.04; if (pos >= half) pos -= half; sl.scrollLeft = pos; }
+                    }
+                    requestAnimationFrame(loop);
+                };
+                requestAnimationFrame(loop);
+
+                sl.addEventListener('pointerdown', e => {
+                    held = true;
+                    if (e.pointerType === 'mouse') { drag = true; sx = e.clientX; sc = sl.scrollLeft; sl.classList.add('drag'); }
+                });
+                addEventListener('pointermove', e => { if (drag) sl.scrollLeft = sc - (e.clientX - sx); });
+                const release = () => { drag = false; held = false; resume = performance.now() + 1500; sl.classList.remove('drag'); };
+                addEventListener('pointerup', release);
+                addEventListener('pointercancel', release);
+
+                const nudge = dir => { resume = performance.now() + 2500; sl.scrollBy({ left: dir * 340, behavior: 'smooth' }); };
+                $('#next').addEventListener('click', () => nudge(1));
+                $('#prev').addEventListener('click', () => nudge(-1));
+                paint();
+
+                /* ---------- footer year ---------- */
+                $('#yr').textContent = new Date().getFullYear();
+
+                /* ---------- enquiry form ---------- */
+                $('#form').addEventListener('submit', async e => {
+                    e.preventDefault();
+                    const m = $('#msg'), b = $('#sbtn');
+                    b.disabled = true;
+                    m.style.color = '#fff';
+                    m.textContent = 'Sending...';
+                    try {
+                        const r = await fetch('/api/enquiry', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(Object.fromEntries(new FormData(e.target)))
+                        });
+                        const d = await r.json();
+                        if (!r.ok) throw new Error(d.error);
+                        m.style.color = '#5fd08a';
+                        m.textContent = 'Thank you! We will call you soon.';
+                        e.target.reset();
+                    } catch (err) {
+                        m.style.color = '#ff8a80';
+                        m.textContent = 'Could not send. Please call us directly.';
+                    }
+                    b.disabled = false;
+                });
+            })();
+    </script>
+</body>
+
+</html>
